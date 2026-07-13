@@ -4,9 +4,9 @@ module.exports = {
   entry: './src/index.js',
   output: {
     path: path.resolve(__dirname, 'dist'),
-    filename: 'yuan-monitor-sdk.js',
+    filename: 'frontend-monitor-sdk.js',
     library: {
-      name: 'YuanMonitor',
+      name: 'FrontendMonitor',
       type: 'umd'
     },
     globalObject: 'this',

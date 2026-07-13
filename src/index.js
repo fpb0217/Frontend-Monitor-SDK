@@ -10,7 +10,7 @@ import WhiteScreenDetector from './advanced/whiteScreenDetector';
 import SourceMapParser from './advanced/sourceMapParser';
 import eventBus from './core/eventBus';
 
-class YuanMonitor {
+class FrontendMonitor {
   constructor(options = {}) {
     // 初始化核心配置
     this.core = new MonitorCore(options);
@@ -201,7 +201,7 @@ let instance = null;
 
 const init = (options = {}) => {
   if (!instance) {
-    instance = new YuanMonitor(options);
+    instance = new FrontendMonitor(options);
     instance.init();
   } else if (Object.keys(options).length > 0) {
     instance.setConfig(options);
@@ -211,11 +211,11 @@ const init = (options = {}) => {
 
 // 导出SDK
 export {
-  YuanMonitor,
+  FrontendMonitor,
   init,
 };
 
 export default {
-  YuanMonitor,
+  FrontendMonitor,
   init
 };

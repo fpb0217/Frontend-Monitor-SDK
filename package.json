@@ -1,5 +1,5 @@
 {
-  "name": "yuan-monitor-sdk",
+  "name": "frontend-monitor-sdk",
   "version": "1.0.0",
   "description": "A powerful front-end monitoring SDK for React and Vue applications",
   "main": "src/index.js",
