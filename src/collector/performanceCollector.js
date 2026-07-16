@@ -57,6 +57,7 @@ class PerformanceCollector {
   _setupWebVitalsHandlers() {
     if (!webVitals) return;
     
+    // 统一回调格式
     const handleWebVital = (metric) => {
       const data = {
         type: 'web-vital',
@@ -118,10 +119,15 @@ class PerformanceCollector {
     }
   }
   
+  // 长任务采集
   setupLongTasksCollector() {
-    if (!window.PerformanceObserver || !window.performance?.entryTypes || !('longtask' in window.performance.entryTypes)) {
+    if (!window.PerformanceObserver 
+        || !window.performance?.entryTypes
+        || !('longtask' in window.performance.entryTypes)
+       ) {
       return;
-    }
+    }// Long Task 主要在 Chrome、Edge 支持较好
+     // Safari/Firefox 支持有限或行为不同，这里直接不采集
     
     this.longTaskObserver = new PerformanceObserver((list) => {
       const entries = list.getEntries();
@@ -133,7 +139,8 @@ class PerformanceCollector {
           attribution: entry.attribution,
           timestamp: Date.now()
         };
-        
+        // 采集结果经 eventBus 发出（performance:long-task）
+        // 后续由 DataReporter 订阅并进入上报队列
         eventBus.emit('performance:long-task', data);
       });
     });

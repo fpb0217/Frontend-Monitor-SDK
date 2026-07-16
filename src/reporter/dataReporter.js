@@ -126,6 +126,7 @@ class DataReporter {
       type: 'performance',
       subType: performanceData.type,
       timestamp: Date.now(),
+      // 注意：performanceData 里也有一个 timestamp，会被展开合并
       ...performanceData
     };
 
